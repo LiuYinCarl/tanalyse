@@ -23,7 +23,7 @@ export function openSlotModal(
   onClose?: () => void,
 ): ModalHandle {
   const backdrop = h("div", { class: "modal-backdrop" });
-  const dialog = h("div", { class: "modal glass", role: "dialog", "aria-modal": "true" });
+  const dialog = h("div", { class: "modal panel", role: "dialog", "aria-modal": "true" });
   let activeCategory = store.selectedCategoryId;
 
   const titleStart = slot * 30;

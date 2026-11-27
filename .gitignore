@@ -18,6 +18,7 @@ src-tauri/fuzz/
 *.log
 .idea/
 .vscode/
+.zcode/
 
 # 本地打包的 release 产物
 *.zip

@@ -22,7 +22,7 @@ export function createGridView(store: AppStore, heatmapSlot: HTMLElement): GridV
   const root = h("section", { class: "tab-panel grid-panel" });
 
   // ---- 分类选择栏(单选项) ----
-  const catBar = h("div", { class: "category-bar glass" });
+  const catBar = h("div", { class: "category-bar panel" });
 
   // ---- 日期导航 ----
   const dateLabel = h("div", { class: "date-label" });
@@ -37,17 +37,17 @@ export function createGridView(store: AppStore, heatmapSlot: HTMLElement): GridV
     },
     t("grid.today"),
   );
-  const dateNav = h("div", { class: "date-nav glass" }, prevBtn, dateLabel, nextBtn, todayBtn);
+  const dateNav = h("div", { class: "date-nav panel" }, prevBtn, dateLabel, nextBtn, todayBtn);
 
   // ---- 热力图容器(热力图视图由 main 创建后注入) ----
-  const heatmapBox = h("div", { class: "heatmap-box glass" });
+  const heatmapBox = h("div", { class: "heatmap-box panel" });
   heatmapBox.append(heatmapSlot);
 
   // ---- 日格子:两行(0-11 点 / 12-23 点),各自带小时标签 ----
   const gridEl = h("div", { class: "day-grid" });
   const hintEl = h("div", { class: "hint" }, t("grid.hint"));
-  // 与热力图同样的玻璃卡片,让"日格子"成为一块完整的记录面板
-  const dayBoard = h("div", { class: "day-board glass" }, gridEl);
+  // 与热力图同样的卡片,让"日格子"成为一块完整的记录面板
+  const dayBoard = h("div", { class: "day-board panel" }, gridEl);
 
   root.append(
     catBar,

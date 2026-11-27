@@ -36,7 +36,7 @@ export function createSettingsView(store: AppStore): SettingsView {
   let pathPromise: Promise<void> | null = null;
 
   function card(title: string): { card: HTMLElement; body: HTMLElement } {
-    const c = h("div", { class: "card glass settings-card" });
+    const c = h("div", { class: "card panel settings-card" });
     const b = h("div", { class: "card-body" });
     c.append(h("div", { class: "card-title" }, title), b);
     return { card: c, body: b };

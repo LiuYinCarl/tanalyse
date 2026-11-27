@@ -36,7 +36,14 @@ function applyTheme(store: AppStore): void {
   rootEl.dataset.theme = theme;
   const accent = store.data.settings.accentColor;
   rootEl.style.setProperty("--accent", accent);
-  rootEl.style.setProperty("--accent-deep", hexMix(accent, "#1b2420", theme === "dark" ? 0.34 : 0.45));
+  // --accent-deep 是实底主题色(.btn-primary/.seg-active/.toggle-on 的底色):
+  // 浅色向深压一档(0.5),保证白字在淡蓝等浅主题色上仍过 AA;
+  // 深色向亮提一档(OpenLess 的做法:#2563eb → #74b7ff)配深色文字,
+  // 文字色由主题令牌 --accent-ink 给出。
+  rootEl.style.setProperty(
+    "--accent-deep",
+    theme === "dark" ? hexMix(accent, "#eceff4", 0.35) : hexMix(accent, "#1b2420", 0.5),
+  );
   rootEl.style.setProperty("--heat-empty", theme === "dark" ? "#ffffff16" : "#00000016");
   // 原生窗口底色不随 CSS 变化,显式同步窗口外观,避免缩放/首绘露出系统主题底色
   void setWindowTheme(theme);
@@ -52,7 +59,7 @@ async function main(): Promise<void> {
 
   // ---- 布局 ----
   const titlebar = createTitlebar("tanalyse");
-  const tabBar = h("nav", { class: "tab-bar glass" });
+  const tabBar = h("nav", { class: "tab-bar panel" });
   const panels: Record<TabKey, HTMLElement> = {
     grid: h("div", { class: "tab-host", id: "tab-grid" }),
     stats: h("div", { class: "tab-host", id: "tab-stats" }),
@@ -121,13 +128,19 @@ async function main(): Promise<void> {
     if (activeTab === "grid") gridView.render();
   });
 
-  /** 顶部提示条:错误 > 只读 > 自动修复,优先级高的先显示。 */
+  /** 顶部提示条:错误 > 只读 > 自动修复,优先级高的先显示;按语义给 err/warn/ok 变体。 */
   function renderNotice(): void {
     let message = store.errorMessage ?? "";
-    if (!message && store.readonlyMode) message = t("notice.readonly");
+    let variant = "notice-error";
+    if (!message && store.readonlyMode) {
+      message = t("notice.readonly");
+      variant = "notice-warn";
+    }
     if (!message && store.loadResult.repairs.length) {
       message = t("notice.repaired", { msg: store.loadResult.repairs.join("; ") });
+      variant = "notice-ok";
     }
+    notice.className = `notice ${variant}`;
     notice.textContent = message;
     notice.hidden = message === "";
   }

@@ -53,7 +53,7 @@ export function createStatsView(store: AppStore): StatsView {
   const barBox = h("div", { class: "bar-box" });
   const trendCard = h(
     "div",
-    { class: "card glass trend-card" },
+    { class: "card panel trend-card" },
     h("div", { class: "trend-head" }, pills),
     bigValue,
     bigSub,
@@ -61,10 +61,10 @@ export function createStatsView(store: AppStore): StatsView {
   );
 
   // ---- 占比卡(右)与折线卡(通栏),内容由 render 重建 ----
-  const pieCard = h("div", { class: "card glass stat-pie-card" });
+  const pieCard = h("div", { class: "card panel stat-pie-card" });
   const statsGrid = h("div", { class: "stats-grid" }, trendCard, pieCard);
   const lineBox = h("div", { class: "line-box" });
-  const lineCard = h("div", { class: "card glass stat-line-card" });
+  const lineCard = h("div", { class: "card panel stat-line-card" });
 
   root.append(statsGrid, lineCard);
 

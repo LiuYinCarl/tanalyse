@@ -71,11 +71,12 @@ export const MORANDI_PALETTE: string[] = [
   "#8cb4bc", // 灰青
 ];
 
-/** 主题色候选(淡蓝优先,其后为几个冷调莫兰迪色)。 */
+/** 主题色候选(淡蓝优先,其后为几个冷调莫兰迪色与 OpenLess 蓝)。 */
 export const ACCENT_CHOICES: string[] = [
   DEFAULT_ACCENT,
   "#6c9fd0",
   "#9fc6e8",
+  "#2563eb", // OpenLess 蓝
   ...MORANDI_PALETTE.slice(0, 4),
 ];
 
